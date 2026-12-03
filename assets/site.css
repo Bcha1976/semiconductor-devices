@@ -392,3 +392,16 @@ details.resume .rs-in ul{margin:.4em 0 .6em}
 .resume-sum h2{font:700 18px/1.3 var(--sans);color:var(--navy);margin:.4em 0}
 .resume-sum strong{color:var(--navy);font-family:var(--sans)}
 .resume-sum p,.resume-sum li{font-size:.97em}
+/* Quiz button in the header: highlighted with a soft orange glow (same style on the EA1 site) */
+.nav a[data-nav-quiz]{position:relative;color:#fff;font-weight:600;padding-left:12px;padding-right:12px;background:linear-gradient(135deg,#F0952F,#D9771A);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 8px rgba(240,149,47,.55);text-shadow:0 1px 1px rgba(0,0,0,.18);animation:quiz-glow 2.4s ease-in-out infinite;transition:background .15s,box-shadow .15s,transform .15s}
+.nav a[data-nav-quiz]:hover,.nav a[data-nav-quiz]:focus-visible{color:#fff;background:linear-gradient(135deg,#F7A548,#E5821F);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 0 18px 3px rgba(247,165,72,.85);transform:translateY(-1px);animation-play-state:paused}
+.nav a[data-nav-quiz]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.nav a[data-nav-quiz].on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -2.5px 0 #fff,0 0 10px rgba(240,149,47,.6);animation:none}
+@keyframes quiz-glow{
+  0%,100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 6px rgba(240,149,47,.45)}
+  50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 16px 3px rgba(247,165,72,.85)}
+}
+@media (max-width:760px){.nav a[data-nav-quiz]{margin:2px 0 2px 3px;padding-left:8px;padding-right:8px}}
+@media (max-width:440px){.nav a[data-nav-quiz]{padding-left:5px;padding-right:5px;margin-left:1px}}
+@media (prefers-reduced-motion:reduce){.nav a[data-nav-quiz],.nav a[data-nav-quiz]:hover,.nav a[data-nav-quiz]:focus-visible{animation:none;transition:none;transform:none}}
+@media print{.nav a[data-nav-quiz]{animation:none;box-shadow:none}}
