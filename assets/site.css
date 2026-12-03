@@ -377,3 +377,18 @@ svg text{font-family:var(--sans)}
 /* six menu items (with Slides): keep them on one line on phones, wrap only on the narrowest screens */
 @media (max-width:440px){.nav a{font-size:12.2px;padding:7px 3px}}
 @media (max-width:389px){.nav{flex-wrap:wrap;justify-content:center;column-gap:4px}}
+
+/* Course summary (booklet) */
+details.resume{margin:1.1em 0 1.6em;padding:0;background:var(--bgblue);border-left:3px solid var(--navy)}
+details.resume>summary{cursor:pointer;list-style:none;padding:10px 16px;font:700 12.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+details.resume>summary::-webkit-details-marker{display:none}
+details.resume>summary::before{content:"▸ ";color:var(--accent)}
+details.resume[open]>summary::before{content:"▾ "}
+details.resume .rs-in{padding:0 16px 12px}
+details.resume .rs-in p{margin:.5em 0}
+details.resume .rs-in strong{color:var(--navy);font-family:var(--sans)}
+details.resume .rs-in ul{margin:.4em 0 .6em}
+.resume-sum{margin:1.2em 0 2em;padding:12px 18px;background:var(--bgblue);border-left:3px solid var(--navy)}
+.resume-sum h2{font:700 18px/1.3 var(--sans);color:var(--navy);margin:.4em 0}
+.resume-sum strong{color:var(--navy);font-family:var(--sans)}
+.resume-sum p,.resume-sum li{font-size:.97em}
