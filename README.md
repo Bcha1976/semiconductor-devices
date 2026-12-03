@@ -2,7 +2,7 @@
 
 An open course website on the physics of semiconductor devices, from the silicon crystal to the bipolar transistor.
 
-**Author:** Bacem Chaabane, Department of Industrial Electronics, ENISO (École Nationale d'Ingénieurs de Sousse), 2026/2027
+**Author:** Bassem CHAABANE, Department of Industrial Electronics, ENISO (École Nationale d'Ingénieurs de Sousse), 2026/2027
 **Licence:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 
 ## About the course
@@ -20,7 +20,7 @@ The site is fully static (HTML, CSS and a little JavaScript). It needs no server
 
 ## Licence and attribution
 
-The original educational content of this website (texts, explanations, pedagogical structure, figures, exercises as written, and interactive figures) is © 2026 Bacem Chaabane and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The full licence text is in [LICENSE](LICENSE).
+The original educational content of this website (texts, explanations, pedagogical structure, figures, exercises as written, and interactive figures) is © 2026 Bassem CHAABANE and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The full licence text is in [LICENSE](LICENSE).
 
 You are free to use, share, adapt and build upon this material, for any purpose, including commercially, provided that you:
 
@@ -30,7 +30,7 @@ You are free to use, share, adapt and build upon this material, for any purpose,
 
 Suggested attribution:
 
-> *Semiconductor Devices Physics*, by Bacem Chaabane (ENISO), licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+> *Semiconductor Devices Physics*, by Bassem CHAABANE (ENISO), licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 ## Third-party material
 
