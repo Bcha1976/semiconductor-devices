@@ -366,6 +366,17 @@ svg text{font-family:var(--sans)}
 @media (max-width:760px){.top .brand{min-width:0;flex:1 1 0}.top .brand-txt{min-width:0}.top .brand-t{white-space:normal;line-height:1.2}.top .lang>span,.top .lang>a{padding:5px 6px}}
 @media (max-width:560px){html[lang=fr] .top .brand-t{font-size:14px;line-height:1.15}}
 @media print{.top .lang{display:none}}
+/* Lecture slides page */
+.decks{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.deck{display:flex;flex-direction:column;padding:15px 17px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#fff;font-family:var(--sans)}
+.deck .n{display:block;font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.deck b{display:block;color:var(--navy);font-size:16px;line-height:1.3;margin:3px 0 4px}
+.deck small{display:block;color:#6b7482;font-size:12.8px}
+.deck .chap-links{margin-top:auto;padding-top:12px}
+.deck-ref{display:block;margin-top:9px;font-size:12.8px}
+/* seven menu items (with Diapositives, longer in French): smaller links below 540px, wrapped on two lines when they do not fit */
+@media (max-width:539px){.nav a{font-size:12.2px;padding:7px 3px}}
+@media (max-width:539px){.nav{flex-wrap:wrap;justify-content:center;column-gap:4px}}
 
 /* Course summary (booklet) */
 details.resume{margin:1.1em 0 1.6em;padding:0;background:var(--bgblue);border-left:3px solid var(--navy)}
