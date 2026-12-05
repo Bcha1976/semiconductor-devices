@@ -5,7 +5,7 @@
 // In the installed app, the page asks the worker to save its whole language (pages, figures,
 // quiz, slides and PDFs) in the background, so everything opens offline after the first launch.
 // Bump VERSION when this file changes in a way that needs old caches cleared.
-var VERSION = 'sdp-v2';
+var VERSION = 'sdp-v2'; // if bumped, also change the sdp-offline key in both site.js (or the daily re-check waits a day)
 var PAGES = VERSION + '-pages', ASSETS = VERSION + '-assets', PDFS = VERSION + '-pdf';
 var SCOPE = self.registration.scope;
 var PRECACHE = [
@@ -102,10 +102,11 @@ function cacheFor(url) {
   return /\.pdf$/i.test(url) ? PDFS : (/\.html?$/i.test(url) || /\/$/.test(url)) ? PAGES : ASSETS;
 }
 function inCaches(url) { return caches.match(url, {ignoreSearch: /\.html?$/i.test(url)}); }
-function save(url) { // what is already saved is kept: pages refresh themselves when opened online
+function save(url, onNew) { // what is already saved is kept: pages refresh themselves when opened online
   return inCaches(url).then(function (hit) {
     if (hit) return hit;
     return fetch(url).then(function (r) {
+      if (r.ok && onNew) onNew();
       if (!r.ok) return null;
       var copy = r.clone();
       return caches.open(cacheFor(url)).then(function (c) { return c.put(url, copy); }).then(function () { return r; });
@@ -139,7 +140,15 @@ function fonts(css, base) { // the KaTeX fonts named in a stylesheet (woff2 only
 }
 function warm(langRoot) {
   if (warming[langRoot]) return warming[langRoot];
-  var seen = {}, queue = [langRoot + 'index.html'], active = 0, done = 0;
+  var seen = {}, queue = [langRoot + 'index.html'], active = 0, done = 0, fresh = 0, told = 0;
+  function tell(type) { // progress for the page: only worth showing when something new was downloaded
+    if (type === 'warm-progress' && (!fresh || Date.now() - told < 700)) return Promise.resolve();
+    told = Date.now();
+    var total = done + active + queue.length;
+    return self.clients.matchAll({type: 'window'}).then(function (list) {
+      list.forEach(function (w) { w.postMessage({type: type, root: langRoot, files: done, total: total, fresh: fresh}); });
+    });
+  }
   seen[queue[0]] = 1;
   warming[langRoot] = new Promise(function (resolve) {
     function pump() {
@@ -148,8 +157,8 @@ function warm(langRoot) {
     }
     function run(url) {
       active++;
-      save(url).then(function (r) {
-        done++;
+      save(url, function () { fresh++; }).then(function (r) {
+        done++; tell('warm-progress');
         var css = /\.css$/i.test(url);
         if (!r || !(css || /\.html?$/i.test(url))) return;
         return r.clone().text().then(function (text) {
@@ -161,9 +170,7 @@ function warm(langRoot) {
     pump();
   }).then(function () {
     delete warming[langRoot];
-    return self.clients.matchAll({type: 'window'}).then(function (list) {
-      list.forEach(function (w) { w.postMessage({type: 'warm-done', root: langRoot, files: done}); });
-    });
+    return tell('warm-done');
   });
   return warming[langRoot];
 }
