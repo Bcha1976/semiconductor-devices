@@ -405,3 +405,7 @@ details.resume .rs-in ul{margin:.4em 0 .6em}
 @media (max-width:440px){.nav a[data-nav-quiz]{padding-left:5px;padding-right:5px;margin-left:1px}}
 @media (prefers-reduced-motion:reduce){.nav a[data-nav-quiz],.nav a[data-nav-quiz]:hover,.nav a[data-nav-quiz]:focus-visible{animation:none;transition:none;transform:none}}
 @media print{.nav a[data-nav-quiz]{animation:none;box-shadow:none}}
+/* installable app: home-page button and iPhone hint */
+button.btn{border:0;cursor:pointer}
+.btn[hidden],.pwa-hint[hidden]{display:none}
+.hero .pwa-hint{margin:10px 0 0;color:#d2e2e5;font-size:14px}

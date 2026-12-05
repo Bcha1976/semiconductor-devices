@@ -128,3 +128,25 @@
     a.setAttribute('href', id?base+'#'+encodeURIComponent(id):base);
   });
 })();
+// Installable app: register the service worker (sw.js at the site root, for EN and FR pages)
+// and drive the "Install app" button of the home pages.
+(function(){
+  var me=document.currentScript, root=me&&me.src?new URL('../',me.src).href:null;
+  if(root&&'serviceWorker' in navigator&&location.protocol!=='file:'){
+    window.addEventListener('load',function(){navigator.serviceWorker.register(root+'sw.js',{scope:root}).catch(function(){});});
+  }
+  var btn=document.getElementById('pwa-install'), hint=document.getElementById('pwa-hint');
+  if(!btn) return;
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(standalone) return;
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.hidden=false;});
+  window.addEventListener('appinstalled',function(){deferred=null;btn.hidden=true;if(hint)hint.hidden=true;});
+  // iPhone / iPad: no install prompt in Safari, so the button shows how to add the site to the home screen
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&hint) btn.hidden=false;
+  btn.addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted')btn.hidden=true;deferred=null;});}
+    else if(hint){hint.hidden=!hint.hidden;}
+  });
+})();
