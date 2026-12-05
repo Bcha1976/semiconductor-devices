@@ -1,7 +1,9 @@
 // Semiconductor Devices Physics: service worker (installable app + offline reading).
 // Pages and PDFs: network first, so changes pushed to GitHub show up whenever online;
 // the last copy seen is kept for offline use. PDFs are cached the first time they are opened.
-// CSS, JS, images and fonts: served from the cache at once and refreshed in the background.
+// CSS and JS: network first too (small files; the newest code runs as soon as it is online).
+// Images and fonts: served from the cache at once and refreshed in the background.
+// Every request asks the server (cache: 'no-cache'), so GitHub Pages' 10-minute browser cache never hides an update.
 // In the installed app, the page asks the worker to save its whole language (pages, figures,
 // quiz, slides and PDFs) in the background, so everything opens offline after the first launch.
 // Bump VERSION when this file changes in a way that needs old caches cleared.
@@ -45,14 +47,14 @@ self.addEventListener('activate', function (e) {
         return Promise.all(list.map(function (w) {
           if (w.url.indexOf(SCOPE) !== 0) return;
           var u = w.url.split('#')[0];
-          return fetch(u).then(function (r) { if (r.ok) return c.put(u, r); }).catch(function () {});
+          return fetch(u, {cache: 'no-cache'}).then(function (r) { if (r.ok) return c.put(u, r); }).catch(function () {});
         }));
       });
     }));
 });
 
 function networkFirst(req, cacheName, fallbackHome) {
-  return fetch(req).then(function (r) {
+  return fetch(req, {cache: 'no-cache'}).then(function (r) {
     if (r.ok && r.type === 'basic') {
       var copy = r.clone();
       caches.open(cacheName).then(function (c) { c.put(req, copy); });
@@ -71,7 +73,7 @@ function staleWhileRevalidate(e) {
   var req = e.request;
   return caches.open(ASSETS).then(function (c) {
     return c.match(req).then(function (hit) {
-      var net = fetch(req).then(function (r) {
+      var net = fetch(req, {cache: 'no-cache'}).then(function (r) {
         if (r.ok && r.type === 'basic') c.put(req, r.clone());
         return r;
       });
@@ -90,6 +92,7 @@ self.addEventListener('fetch', function (e) {
   var path = url.pathname;
   if (/\.zip$/i.test(path)) return; // large bundles: plain download, not kept
   if (/\.pdf$/i.test(path)) { e.respondWith(networkFirst(req, PDFS, false)); return; }
+  if (/\.(js|css)$/i.test(path)) { e.respondWith(networkFirst(req, ASSETS, false)); return; } // small: always the latest when online
   if (req.mode === 'navigate' || /\.html?$/i.test(path) || path.slice(-1) === '/' || /\.webmanifest$/.test(path)) {
     e.respondWith(networkFirst(req, PAGES, req.mode === 'navigate')); return;
   }
@@ -105,7 +108,7 @@ function inCaches(url) { return caches.match(url, {ignoreSearch: /\.html?$/i.tes
 function save(url, onNew) { // what is already saved is kept: pages refresh themselves when opened online
   return inCaches(url).then(function (hit) {
     if (hit) return hit;
-    return fetch(url).then(function (r) {
+    return fetch(url, {cache: 'no-cache'}).then(function (r) {
       if (r.ok && onNew) onNew();
       if (!r.ok) return null;
       var copy = r.clone();
