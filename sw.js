@@ -2,8 +2,10 @@
 // Pages and PDFs: network first, so changes pushed to GitHub show up whenever online;
 // the last copy seen is kept for offline use. PDFs are cached the first time they are opened.
 // CSS, JS, images and fonts: served from the cache at once and refreshed in the background.
+// In the installed app, the page asks the worker to save its whole language (pages, figures,
+// quiz, slides and PDFs) in the background, so everything opens offline after the first launch.
 // Bump VERSION when this file changes in a way that needs old caches cleared.
-var VERSION = 'sdp-v1';
+var VERSION = 'sdp-v2';
 var PAGES = VERSION + '-pages', ASSETS = VERSION + '-assets', PDFS = VERSION + '-pdf';
 var SCOPE = self.registration.scope;
 var PRECACHE = [
@@ -11,8 +13,14 @@ var PRECACHE = [
   'assets/site.css', 'assets/site.js', 'assets/katex/katex.min.css', 'assets/favicon.svg',
   'fr/assets/site.css', 'fr/assets/site.js', 'fr/assets/katex/katex.min.css',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
-  'manifest.webmanifest', 'fr/manifest.webmanifest'
-];
+  'manifest.webmanifest', 'fr/manifest.webmanifest',
+  // quiz, slides and the other small hub pages, so they open offline even before a full save
+  'quiz.html', 'practice.html', 'assessment.html', 'slides.html', 'exercises.html', 'interactives.html',
+  'fr/quiz.html', 'fr/practice.html', 'fr/assessment.html', 'fr/diapositives.html', 'fr/exercises.html', 'fr/interactives.html',
+  'assets/quiz-engine.js', 'assets/quiz.css', 'assets/eval.css', 'assets/bank/fr/anchors.js'
+].concat([0, 1, 2, 3, 4, 5, 6, 7, 8].reduce(function (a, n) {
+  return a.concat(['assets/bank/ch' + n + '.js', 'assets/bank/fr/ch' + n + '.js']);
+}, []));
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(PAGES).then(function (c) {
@@ -86,4 +94,80 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(networkFirst(req, PAGES, req.mode === 'navigate')); return;
   }
   e.respondWith(staleWhileRevalidate(e));
+});
+
+// ---- save a whole language for offline use (asked by the installed app) ----
+var warming = {};
+function cacheFor(url) {
+  return /\.pdf$/i.test(url) ? PDFS : (/\.html?$/i.test(url) || /\/$/.test(url)) ? PAGES : ASSETS;
+}
+function inCaches(url) { return caches.match(url, {ignoreSearch: /\.html?$/i.test(url)}); }
+function save(url) { // what is already saved is kept: pages refresh themselves when opened online
+  return inCaches(url).then(function (hit) {
+    if (hit) return hit;
+    return fetch(url).then(function (r) {
+      if (!r.ok) return null;
+      var copy = r.clone();
+      return caches.open(cacheFor(url)).then(function (c) { return c.put(url, copy); }).then(function () { return r; });
+    }).catch(function () { return null; });
+  });
+}
+function links(html, base, langRoot) {
+  var out = [], re = /(?:href|src)\s*=\s*"([^"#]+)/g, m;
+  while ((m = re.exec(html))) {
+    var u;
+    try { u = new URL(m[1].replace(/&amp;/g, '&'), base); } catch (e) { continue; }
+    if (u.origin !== self.location.origin || u.href.indexOf(SCOPE) !== 0) continue;
+    u.hash = '';
+    var path = u.pathname;
+    if (/\.zip$/i.test(path)) continue;
+    if (/\.html?$/i.test(path)) {
+      u.search = '';
+      var rest = u.href.slice(langRoot.length);
+      if (u.href.indexOf(langRoot) !== 0 || rest.indexOf('/') >= 0) continue; // pages of this language only
+      out.push(u.href);
+    } else if (/\.(pdf|svg|png|jpe?g|webp|gif|js|css|webmanifest|woff2)$/i.test(path)) {
+      u.search = ''; out.push(u.href);
+    }
+  }
+  return out;
+}
+function fonts(css, base) { // the KaTeX fonts named in a stylesheet (woff2 only: every browser that installs apps reads it)
+  var out = [], re = /url\(\s*["']?([^"')]+\.woff2)/gi, m;
+  while ((m = re.exec(css))) { try { out.push(new URL(m[1], base).href); } catch (e) {} }
+  return out;
+}
+function warm(langRoot) {
+  if (warming[langRoot]) return warming[langRoot];
+  var seen = {}, queue = [langRoot + 'index.html'], active = 0, done = 0;
+  seen[queue[0]] = 1;
+  warming[langRoot] = new Promise(function (resolve) {
+    function pump() {
+      while (active < 4 && queue.length) run(queue.shift()); // 4 downloads at a time
+      if (!active && !queue.length) resolve();
+    }
+    function run(url) {
+      active++;
+      save(url).then(function (r) {
+        done++;
+        var css = /\.css$/i.test(url);
+        if (!r || !(css || /\.html?$/i.test(url))) return;
+        return r.clone().text().then(function (text) {
+          var found = css ? fonts(text, url) : links(text, url, langRoot);
+          found.forEach(function (u) { if (!seen[u]) { seen[u] = 1; queue.push(u); } });
+        });
+      }).catch(function () {}).then(function () { active--; pump(); });
+    }
+    pump();
+  }).then(function () {
+    delete warming[langRoot];
+    return self.clients.matchAll({type: 'window'}).then(function (list) {
+      list.forEach(function (w) { w.postMessage({type: 'warm-done', root: langRoot, files: done}); });
+    });
+  });
+  return warming[langRoot];
+}
+self.addEventListener('message', function (e) {
+  var d = e.data || {};
+  if (d.type === 'warm' && typeof d.root === 'string' && d.root.indexOf(SCOPE) === 0) e.waitUntil(warm(d.root));
 });
