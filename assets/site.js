@@ -150,37 +150,50 @@
     else if(hint){hint.hidden=!hint.hidden;}
   });
 })();
-// Installed app: save the whole course of this language for offline use (in the background,
-// at the first launch and then at most once a day), and on Android open PDFs from the saved copy.
+// Installed app: save the whole course of this language for offline use, in the background,
+// as soon as the app is installed (and at its launches, at most once a day, to pick up new files),
+// with a progress note; on Android, open PDFs from the saved copy.
 (function(){
   var me=document.currentScript; if(!me||!me.src||!('serviceWorker' in navigator)) return;
   var root=new URL('../',me.src).href;
   var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-  if(!standalone) return;
   var fr=location.href.indexOf(root+'fr/')===0, langRoot=fr?root+'fr/':root;
-  var key='sdp-offline-'+(fr?'fr':'en'), DAY=864e5;
-  function ask(){
-    var c=navigator.serviceWorker.controller; if(!c) return;
-    var last=0; try{last=+localStorage.getItem(key)||0;}catch(e){}
-    if(Date.now()-last<DAY) return;
-    c.postMessage({type:'warm',root:langRoot});
+  var key='sdp-offline-v2-'+(fr?'fr':'en'), DAY=864e5;
+  var toast=null, hideT=0;
+  function say(t,ms){
+    if(!toast){toast=document.createElement('div');toast.setAttribute('role','status');
+      toast.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0f3b45;color:#fff;padding:10px 16px;border-radius:8px;font:600 14px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center';
+      document.body.appendChild(toast);}
+    clearTimeout(hideT); toast.textContent=t; toast.hidden=!t;
+    if(t&&ms) hideT=setTimeout(function(){toast.hidden=true;},ms);
+  }
+  function ask(force){
+    navigator.serviceWorker.ready.then(function(reg){
+      var c=navigator.serviceWorker.controller||reg.active; if(!c) return;
+      var last=0; try{last=+localStorage.getItem(key)||0;}catch(e){}
+      if(!force&&Date.now()-last<DAY) return;
+      c.postMessage({type:'warm',root:langRoot});
+    });
   }
   navigator.serviceWorker.addEventListener('message',function(e){
-    if(e.data&&e.data.type==='warm-done'&&e.data.root===langRoot){try{localStorage.setItem(key,String(Date.now()));}catch(err){}}
+    var d=e.data||{}; if(d.root!==langRoot) return;
+    if(d.type==='warm-progress'){
+      var pc=Math.min(99,Math.round(100*d.files/Math.max(d.total,1)));
+      say((fr?'Enregistrement du cours pour l’utilisation hors ligne… ':'Saving the course for offline use… ')+pc+' %');
+    }else if(d.type==='warm-done'){
+      try{localStorage.setItem(key,String(Date.now()));}catch(err){}
+      if(d.fresh) say(fr?'Cours enregistré : il s’ouvre maintenant sans connexion.':'Course saved: it now opens without a connection.',5000);
+    }
   });
-  if(navigator.serviceWorker.controller) window.addEventListener('load',function(){setTimeout(ask,1500);});
-  else navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(ask,500);});
+  // right after installing (the page that installed the app saves the course at once)
+  window.addEventListener('appinstalled',function(){ask(true);});
+  if(!standalone) return;
+  if(navigator.serviceWorker.controller) window.addEventListener('load',function(){setTimeout(function(){ask(false);},1000);});
+  else navigator.serviceWorker.addEventListener('controllerchange',function(){ask(false);});
 
   // Android: Chrome hands PDFs to its download manager, which cannot see the saved copy.
   // Fetch the PDF through the app instead and hand the file to the phone's PDF viewer.
   if(!/Android/i.test(navigator.userAgent)) return;
-  var toast=null;
-  function say(t){
-    if(!toast){toast=document.createElement('div');toast.setAttribute('role','status');
-      toast.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0f3b45;color:#fff;padding:10px 16px;border-radius:8px;font:600 14px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center';
-      document.body.appendChild(toast);}
-    toast.textContent=t; toast.hidden=!t;
-  }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
     var u=new URL(a.getAttribute('href'),location.href);
@@ -192,8 +205,7 @@
       x.href=obj; x.download=decodeURIComponent(u.pathname.split('/').pop()); document.body.appendChild(x); x.click(); x.remove();
       setTimeout(function(){URL.revokeObjectURL(obj);},60000); say('');
     }).catch(function(){
-      say(fr?'Ce PDF n’est pas encore enregistré : ouvrez-le une fois avec une connexion.':'This PDF is not saved yet: open it once while online.');
-      setTimeout(function(){say('');},4000);
+      say(fr?'Ce PDF n’est pas encore enregistré : ouvrez-le une fois avec une connexion.':'This PDF is not saved yet: open it once while online.',4000);
     });
   });
 })();
