@@ -16,7 +16,7 @@ The course follows one path, crystal → junction → transistor, in nine chapte
 - **Downloads**: the course, exercises and solutions as PDF.
 - **Version française**: the whole site also exists in French under [`fr/`](https://bcha1976.github.io/semiconductor-devices/fr/) (course, exercises with corrections, interactives, slides and PDFs). Every page has an **EN / FR** button in its top bar that opens the same page, at the same section, in the other language.
 
-The site is fully static (HTML, CSS and a little JavaScript). It needs no server, no account, and no internet connection once downloaded. Equations are pre-rendered. Visits are counted with [GoatCounter](https://www.goatcounter.com), a privacy-friendly statistics service that uses no cookies and collects no personal data; the site works fully without it.
+The site is fully static (HTML, CSS and a little JavaScript). It can also be installed as an app on a phone or computer ("Install app" button on the home page, or *Add to Home Screen* on iPhone): pages and PDFs already opened stay readable offline, and updates pushed to this repository appear at the next visit online. The service worker is `sw.js` (bump `VERSION` there to clear old caches); the manifests are `manifest.webmanifest` and `fr/manifest.webmanifest`. It needs no server, no account, and no internet connection once downloaded. Equations are pre-rendered. Visits are counted with [GoatCounter](https://www.goatcounter.com), a privacy-friendly statistics service that uses no cookies and collects no personal data; the site works fully without it.
 
 ## Licence and attribution
 
