@@ -180,3 +180,10 @@ a.refpop{cursor:pointer}
 .top a.lang>.lang-off{order:1;background:none;padding-left:2px;font-size:10.5px;opacity:.75}
 .top a.lang>.lang-off::before{content:"→ "}
 .top a.lang:hover>.lang-off{background:none;opacity:1}
+
+/* ---- 6 Dec: flat menu keys: no border, no shadow; the current page and a press only change the colour of the label and icon ---- */
+.hd-nav{padding-bottom:8px}
+.nav3d .k3d{border:0;background:none;box-shadow:none;transform:none;margin-top:0;border-radius:10px;transition:color .15s,background .15s}
+.nav3d .k3d:hover{background:rgba(0,0,0,.05);filter:none}
+.nav3d .k3d:active,.nav3d .k3d.press{transform:none;box-shadow:none;color:var(--k3d-accent)}
+.nav3d .k3d.on,.nav3d .k3d[aria-current=page]{transform:none;box-shadow:none;background:none;color:var(--k3d-accent)}
