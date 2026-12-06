@@ -7,7 +7,7 @@
 // In the installed app, the page asks the worker to save its whole language (pages, figures,
 // quiz, slides and PDFs) in the background, so everything opens offline after the first launch.
 // Bump VERSION when this file changes in a way that needs old caches cleared.
-var VERSION = 'sdp-v2'; // if bumped, also change the sdp-offline key in both site.js (or the daily re-check waits a day)
+var VERSION = 'sdp-v3'; // if bumped, also change the sdp-offline key in both site.js (or the daily re-check waits a day)
 var PAGES = VERSION + '-pages', ASSETS = VERSION + '-assets', PDFS = VERSION + '-pdf';
 var SCOPE = self.registration.scope;
 var PRECACHE = [
@@ -19,6 +19,9 @@ var PRECACHE = [
   // quiz, slides and the other small hub pages, so they open offline even before a full save
   'quiz.html', 'practice.html', 'assessment.html', 'slides.html', 'exercises.html', 'interactives.html',
   'fr/quiz.html', 'fr/practice.html', 'fr/assessment.html', 'fr/diapositives.html', 'fr/exercises.html', 'fr/interactives.html',
+  // menu pages added in December 2026 (Summary, Downloads) and the menu / slides viewer code
+  'summary.html', 'downloads.html', 'fr/resume.html', 'fr/telechargements.html',
+  'assets/menu3d.css', 'assets/menu3d.js', 'fr/assets/menu3d.css', 'fr/assets/menu3d.js', 'assets/deckview.js',
   'assets/quiz-engine.js', 'assets/quiz.css', 'assets/eval.css', 'assets/bank/fr/anchors.js'
 ].concat([0, 1, 2, 3, 4, 5, 6, 7, 8].reduce(function (a, n) {
   return a.concat(['assets/bank/ch' + n + '.js', 'assets/bank/fr/ch' + n + '.js']);
@@ -141,9 +144,26 @@ function fonts(css, base) { // the KaTeX fonts named in a stylesheet (woff2 only
   while ((m = re.exec(css))) { try { out.push(new URL(m[1], base).href); } catch (e) {} }
   return out;
 }
+// Saved explicitly as well as found by following links: the chapters no longer link to the PDFs,
+// and the slides viewer (PDF.js) is loaded by script, not by a link.
+var SEEDS = {
+  en: ['index.html', 'contents.html', 'summary.html', 'downloads.html', 'slides.html', 'quiz.html',
+       'pdf/SemiconductorDevicesPhysics_Course_en.pdf', 'pdf/SemiconductorDevicesPhysics_Exercises_en.pdf',
+       'pdf/SemiconductorDevicesPhysics_Solutions_en.pdf', 'pdf/SemiconductorDevicesPhysics_Summary_en.pdf'],
+  fr: ['fr/index.html', 'fr/contents.html', 'fr/resume.html', 'fr/telechargements.html', 'fr/diapositives.html', 'fr/quiz.html',
+       'fr/pdf/PhysiqueComposantsSemiconducteurs_Cours_fr.pdf', 'fr/pdf/PhysiqueComposantsSemiconducteurs_Exercices_fr.pdf',
+       'fr/pdf/PhysiqueComposantsSemiconducteurs_Solutions_fr.pdf', 'fr/pdf/PhysiqueComposantsSemiconducteurs_Resume_fr.pdf'],
+  both: ['assets/deckview.js', 'assets/pdfjs/pdf.min.js', 'assets/pdfjs/pdf.worker.min.js']
+};
+for (var n = 1; n <= 8; n++) {
+  SEEDS.en.push('pdf/slides/SDP_Chapter' + n + '_slides.pdf', 'pdf/slides/SDP_Chapter' + n + '_answers.pdf');
+  SEEDS.fr.push('fr/pdf/diapositives/SDP_Chapitre' + n + '_diapositives.pdf', 'fr/pdf/diapositives/SDP_Chapitre' + n + '_reponses.pdf');
+}
 function warm(langRoot) {
   if (warming[langRoot]) return warming[langRoot];
-  var seen = {}, queue = [langRoot + 'index.html'], active = 0, done = 0, fresh = 0, told = 0;
+  var fr = langRoot === new URL('fr/', SCOPE).href;
+  var seen = {}, queue = (fr ? SEEDS.fr : SEEDS.en).concat(SEEDS.both).map(function (p) { return new URL(p, SCOPE).href; }),
+      active = 0, done = 0, fresh = 0, told = 0;
   function tell(type) { // progress for the page: only worth showing when something new was downloaded
     if (type === 'warm-progress' && (!fresh || Date.now() - told < 700)) return Promise.resolve();
     told = Date.now();
@@ -152,7 +172,7 @@ function warm(langRoot) {
       list.forEach(function (w) { w.postMessage({type: type, root: langRoot, files: done, total: total, fresh: fresh}); });
     });
   }
-  seen[queue[0]] = 1;
+  queue.forEach(function (u) { seen[u] = 1; });
   warming[langRoot] = new Promise(function (resolve) {
     function pump() {
       while (active < 4 && queue.length) run(queue.shift()); // 4 downloads at a time

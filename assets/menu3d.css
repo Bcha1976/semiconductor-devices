@@ -1,0 +1,160 @@
+/* Main menu, "strong 3D arcade" keys (same design on the SDP and EA1 sites; only the colour variables differ).
+   Header: row 1 = brand, location, EN/FR pill; row 2 = the 8 keys. Phone (<=760px): "☰ Menu" + location, keys in a 2x4 panel.
+   Also: reference popups, "Back to where I was", end-of-chapter block, Summary / Slides / Downloads pages. */
+:root{
+  --k3d-edge:#0f3b45;      /* border and thick bottom shadow (site's darkest colour) */
+  --k3d-face:#dbe8ec;      /* bottom of the face gradient (top is white) */
+  --k3d-ink:#0f3b45;       /* label and icon */
+  --k3d-on1:#ffe7cc;       /* current page: face tinted with the site accent */
+  --k3d-on2:#f2b170;
+  --k3d-bar:#e3ecf0;       /* strip behind the keys */
+  --k3d-accent:#D9771A;
+}
+.hd{position:sticky;top:0;z-index:30;font-family:var(--sans);box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.hd .top{position:static;box-shadow:none}
+.hd-nav{display:flex;align-items:center;gap:10px;background:var(--k3d-bar);border-bottom:1px solid #c9d6dc;padding:8px 22px 14px}
+.mnav,.mnav-loc{display:none}
+.nav3d{display:flex;gap:9px;flex:1;max-width:1240px;margin:0 auto}
+/* a key */
+.k3d{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:48px;padding:3px 6px;
+  border:2px solid var(--k3d-edge);border-radius:16px;background:linear-gradient(180deg,#fff 0%,#fff 18%,var(--k3d-face) 100%);
+  color:var(--k3d-ink);text-decoration:none;font:700 12px/1.1 var(--sans);letter-spacing:0;white-space:nowrap;cursor:pointer;
+  box-shadow:0 8px 0 var(--k3d-edge),0 12px 16px rgba(0,0,0,.25);transform:translateY(-7px);margin-top:7px;
+  transition:transform .25s ease-out,box-shadow .25s ease-out,background .2s;-webkit-tap-highlight-color:transparent;user-select:none}
+.k3d:hover{background:linear-gradient(180deg,#fff 0%,#fff 30%,var(--k3d-face) 100%);filter:brightness(1.03)}
+.k3d:focus-visible{outline:3px solid var(--k3d-accent);outline-offset:3px}
+.k3d:active,.k3d.press{transform:translateY(0);box-shadow:0 1px 0 var(--k3d-edge),0 2px 4px rgba(0,0,0,.22);transition:transform .05s,box-shadow .05s}
+.k3d.on,.k3d[aria-current=page]{transform:translateY(0);box-shadow:0 1px 0 var(--k3d-edge),inset 0 2px 5px rgba(0,0,0,.18);
+  background:linear-gradient(180deg,var(--k3d-on1) 0%,var(--k3d-on2) 100%)}
+.k3d-i{display:block;width:19px;height:19px;flex:none}
+.k3d-i svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k3d-t{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* Quiz: the ? icon "pops" now and then (scale up and settle) */
+@keyframes k3d-pop{0%{transform:scale(1)}35%{transform:scale(1.12)}60%{transform:scale(.97)}100%{transform:scale(1)}}
+.k3d-i.pop{animation:k3d-pop .6s ease-out}
+@media (prefers-reduced-motion:reduce){.k3d-i.pop{animation:none}.k3d,.k3d:active{transition:none}}
+/* narrow desktops: smaller labels so "Téléchargements" fits */
+@media (max-width:1250px) and (min-width:1081px){.k3d{font-size:11.5px;padding:3px 3px}.nav3d{gap:7px}}
+/* tablets: two rows of four keys */
+@media (max-width:1080px) and (min-width:761px){
+  .nav3d{display:grid;grid-template-columns:repeat(4,1fr);row-gap:4px}
+  .k3d{flex-direction:row;gap:7px;height:40px;font-size:13px}
+}
+/* phones: the keys fold into a labelled "☰ Menu" button, the location stays visible next to it */
+@media (max-width:760px){
+  .hd-nav{position:relative;padding:6px 12px 12px;gap:10px}
+  .mnav{display:inline-flex;align-items:center;gap:7px;flex:none;height:38px;padding:0 13px;border:2px solid var(--k3d-edge);border-radius:14px;
+    background:linear-gradient(180deg,#fff,var(--k3d-face));color:var(--k3d-ink);font:700 14.5px var(--sans);cursor:pointer;
+    box-shadow:0 6px 0 var(--k3d-edge),0 9px 12px rgba(0,0,0,.22);transform:translateY(-5px);margin-top:5px;transition:transform .25s ease-out,box-shadow .25s ease-out}
+  .mnav:active,.mnav[aria-expanded=true]{transform:translateY(0);box-shadow:0 1px 0 var(--k3d-edge),inset 0 2px 5px rgba(0,0,0,.18);transition:transform .05s,box-shadow .05s}
+  .mnav[aria-expanded=true]{background:linear-gradient(180deg,var(--k3d-on1),var(--k3d-on2))}
+  .mnav-ico{font-size:17px;line-height:1}
+  .mnav-loc{display:block;flex:1 1 auto;min-width:0;font:700 14px/1.25 var(--sans);color:var(--k3d-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mnav-loc span{color:var(--k3d-accent)}
+  .nav3d{display:none;position:absolute;left:0;right:0;top:100%;z-index:40;grid-template-columns:1fr 1fr;gap:6px 8px;padding:6px 10px 16px;
+    background:var(--k3d-bar);border-bottom:1px solid #c9d6dc;box-shadow:0 12px 24px rgba(0,0,0,.2);max-width:none}
+  .hd.open .nav3d{display:grid}
+  .k3d{flex-direction:row;justify-content:flex-start;gap:6px;height:44px;padding:0 8px;font-size:clamp(12px,3.4vw,14px)}
+  .k3d .k3d-t{overflow:visible;text-overflow:clip}
+  .k3d-i{width:20px;height:20px}
+  .hd .crumb{display:none}
+}
+@media print{.hd-nav{display:none}.hd{position:static;box-shadow:none}}
+
+/* EN/FR switch: the whole pill is one link */
+.top a.lang{text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.top a.lang:hover,.top a.lang:focus-visible{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
+.top a.lang>span{display:block;padding:6px 8px;border-radius:5px;color:#dbe8eb}
+.top a.lang>.lang-on{background:rgba(255,255,255,.18);color:#fff}
+.top a.lang:hover>.lang-off{background:rgba(255,255,255,.14);color:#fff}
+@media (max-width:760px){.top a.lang>span{padding:5px 6px}}
+
+/* reference popup (Eq., Fig., Table, Section) */
+a.refpop{cursor:pointer}
+.rp{position:fixed;z-index:80;width:min(560px,calc(100vw - 24px));max-height:min(calc(100vh - var(--topH,120px) - 30px),560px);display:flex;flex-direction:column;background:#fff;
+  border:2px solid var(--k3d-edge);border-radius:14px;box-shadow:0 8px 0 var(--k3d-edge),0 18px 40px rgba(0,0,0,.3);font-family:var(--sans)}
+.rp[hidden]{display:none}
+.rp-h{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font:700 13.5px var(--sans);color:var(--k3d-ink)}
+.rp-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--k3d-ink);padding:2px 6px;border-radius:6px}
+.rp-x:hover{background:var(--bgblue)}
+.rp-b{overflow:auto;padding:10px 16px 12px;font:15.5px/1.55 var(--serif);color:var(--ink)}
+.rp-b figure{margin:0}.rp-b img{max-width:100%;height:auto}
+.rp-b .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.rp-b table{border-collapse:collapse;font-size:14px}.rp-b td,.rp-b th{border:1px solid var(--line);padding:3px 6px}
+.rp-b h2,.rp-b h3,.rp-b h4{font:700 16px/1.3 var(--sans);color:var(--navy);margin:.2em 0 .5em}
+.rp-b .rp-more{color:var(--inkgrey);font:italic 13px var(--sans)}
+.rp-f{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
+.rp-go{border:2px solid var(--k3d-edge);border-radius:10px;background:linear-gradient(180deg,#fff,var(--k3d-face));color:var(--k3d-ink);font:700 13px var(--sans);
+  padding:5px 12px;cursor:pointer;box-shadow:0 3px 0 var(--k3d-edge);transform:translateY(-2px);transition:transform .2s,box-shadow .2s}
+.rp-go:active{transform:none;box-shadow:0 1px 0 var(--k3d-edge)}
+@media (max-width:760px){.rp{left:8px!important;right:8px;width:auto;top:auto!important;bottom:10px;max-height:62vh}}
+/* "Back to where I was" */
+.backto{position:fixed;left:50%;bottom:18px;z-index:70;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;
+  border:2px solid var(--k3d-edge);border-radius:14px;background:linear-gradient(180deg,var(--k3d-on1),var(--k3d-on2));color:var(--k3d-ink);
+  font:700 14.5px var(--sans);padding:9px 10px 9px 16px;box-shadow:0 6px 0 var(--k3d-edge),0 10px 18px rgba(0,0,0,.28);cursor:pointer}
+.backto[hidden]{display:none}
+.backto .bx{font-size:18px;line-height:1;padding:0 4px;border-left:1px solid rgba(0,0,0,.2);margin-left:4px}
+
+/* end of a chapter: "Chapter N done. What next?" */
+.chap-end{margin-top:38px;padding:18px 18px 22px;border-top:1px solid var(--line);background:var(--bgblue);border-radius:12px;font-family:var(--sans)}
+.chap-end h2{font:700 20px/1.3 var(--sans);color:var(--navy);margin:0 0 14px}
+.chap-end-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.chap-end .k3d{height:auto;min-height:54px;flex-direction:row;justify-content:flex-start;gap:11px;padding:8px 14px;font-size:14.5px;white-space:normal;text-align:left;line-height:1.25}
+.chap-end .k3d small{display:block;font-weight:400;font-size:12px;color:var(--inkgrey)}
+.chap-end .k3d .k3d-i{width:22px;height:22px}
+.chap-end .k3d.next{justify-content:flex-end;text-align:right}
+.chap-end .k3d.go{background:linear-gradient(180deg,var(--k3d-on1),var(--k3d-on2))}
+@media (max-width:560px){.chap-end-k{grid-template-columns:1fr}.chap-end .k3d.next{justify-content:flex-start;text-align:left}}
+@media print{.chap-end,.backto,.rp{display:none}}
+
+/* Summary page */
+.sum-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0 20px}
+.sum-toc{columns:2;column-gap:28px;font-family:var(--sans);font-size:14.5px;margin:0 0 22px;padding-left:20px}
+.sum-toc a{text-decoration:none}
+.sum-sec{margin:0 0 26px;padding:12px 18px 8px;background:var(--bgblue);border-left:3px solid var(--navy);border-radius:0 8px 8px 0}
+.sum-sec>h2{font:700 19px/1.3 var(--sans);color:var(--navy);margin:.3em 0 .5em}
+.sum-sec strong{color:var(--navy);font-family:var(--sans)}
+.sum-sec p{margin:.5em 0}
+@media (max-width:760px){.sum-toc{columns:1}}
+/* a 3D key used inside pages (Download buttons, Install app) */
+.k3d.wide{flex:none;display:inline-flex;flex-direction:row;gap:9px;height:auto;min-height:44px;padding:8px 16px;font-size:14.5px;white-space:normal;text-align:left}
+.k3d.wide small{display:block;font-weight:400;font-size:12px;color:var(--inkgrey)}
+.k3d.wide.go{background:linear-gradient(180deg,var(--k3d-on1),var(--k3d-on2))}
+.k3d[hidden]{display:none}
+
+/* Slides page: deck list and in-page viewer */
+.dk-list{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px 16px}
+.dk-list .k3d{height:auto;min-height:72px;align-items:flex-start;justify-content:center;text-align:left;white-space:normal;padding:10px 16px;font-size:15px;line-height:1.3}
+.dk-list .k3d .n{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--k3d-accent)}
+.dk-list .k3d small{font-weight:400;font-size:12.5px;color:var(--inkgrey)}
+.dk-view[hidden],.dk-listwrap[hidden]{display:none}
+.dk-on .chap-kw{display:none}
+.dk-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.dk-head h2{flex:1 1 260px;margin:0;font:700 19px/1.3 var(--sans);color:var(--navy)}
+.dk-head h2 small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--k3d-accent)}
+.dk-frame{width:100%;height:min(78vh,820px);border:1px solid var(--line);border-radius:8px;background:#525659;display:block}
+.dk-pages{background:#525659;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.dk-pages canvas{width:100%;height:auto;display:block;background:#fff;border-radius:2px}
+.dk-pages .dk-msg{color:#fff;font:14px var(--sans);text-align:center;padding:30px 10px}
+.dk-pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.dk-pn .k3d{height:auto;min-height:50px;flex-direction:row;gap:9px;white-space:normal;font-size:14px;padding:6px 12px}
+.dk-pn .k3d.next{justify-content:flex-end;text-align:right}
+.dk-pn .k3d.off{visibility:hidden}
+@media (max-width:760px){.dk-frame{height:70vh}.dk-pages{padding:4px;margin:0 -10px;border-radius:0}}
+
+/* Downloads page */
+.dl-sec{margin:0 0 28px}
+.dl-sec>h2{font:700 20px/1.3 var(--sans);color:var(--navy);margin:0 0 6px}
+.dl-sec>p{margin:0 0 14px;color:var(--inkgrey);font-family:var(--sans);font-size:14.5px}
+.dl-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px 16px}
+.dl-grid .k3d{width:100%;height:auto;min-height:60px;justify-content:flex-start;flex-direction:row;gap:11px;white-space:normal;text-align:left;padding:8px 14px;font-size:14.5px;line-height:1.3}
+.dl-grid .k3d small{display:block;font-weight:400;font-size:12.3px;color:var(--inkgrey)}
+.dl-deck{display:flex;flex-direction:column;gap:12px;padding:12px 14px 16px;border:1px solid var(--line);border-left:4px solid var(--k3d-accent);border-radius:8px;background:#fff;font-family:var(--sans)}
+.dl-deck .n{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--k3d-accent)}
+.dl-deck b{color:var(--navy);font-size:15px;line-height:1.3}
+.dl-deck .row{display:flex;gap:12px;flex-wrap:wrap}
+.dl-deck .k3d{flex:1 1 120px;height:auto;min-height:40px;flex-direction:row;gap:7px;font-size:13px;white-space:normal}
+.install-box{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 26px;padding:14px 16px 18px;background:var(--bgorange);border-radius:10px;font-family:var(--sans)}
+.install-box[hidden]{display:none}
+.install-box p{margin:0;flex:1 1 240px;font-size:14.5px}
