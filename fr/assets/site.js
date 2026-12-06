@@ -15,7 +15,7 @@
   });
 
   var inner=side&&side.querySelector('.side-in'), on=side&&side.querySelector('.nc.on');
-  if(inner&&on){inner.scrollTop=Math.max(0,on.offsetTop-110);}
+  if(inner&&on&&side.querySelectorAll('.chaps>.nc').length>1){inner.scrollTop=Math.max(0,on.offsetTop-110);}
 
   // reading progress + current section
   var bar=document.getElementById('readbar'), prog=document.getElementById('prog'), progtxt=document.getElementById('progtxt');
@@ -115,7 +115,7 @@
 // Bilingual site: the language switch (EN | FR) opens the same page in the other language,
 // at the section (or problem, or interactive) being read: labels are the same in both languages.
 (function(){
-  var a=document.querySelector('.lang a.lang-alt'); if(!a) return;
+  var a=document.querySelector('a.lang'); if(!a) return;
   function here(){
     var els=document.querySelectorAll('.main [id*=":"], .main .coursepart[id], .main section.tryit[id]'), cur=null;
     var lim=(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+40;
@@ -137,6 +137,10 @@
   }
   var btn=document.getElementById('pwa-install'), hint=document.getElementById('pwa-hint');
   if(!btn) return;
+  // the Downloads page wraps the button in a box: it shows only while there is something to show
+  var box=btn.closest('.install-box');
+  if(box){ box.hidden=true; var sync=function(){box.hidden=btn.hidden&&(!hint||hint.hidden);};
+    if(window.MutationObserver) new MutationObserver(sync).observe(btn.parentNode,{attributes:true,subtree:true,attributeFilter:['hidden']}); }
   var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   if(standalone) return;
   var deferred=null;
@@ -158,7 +162,7 @@
   var root=new URL('../../',me.src).href;
   var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   var fr=location.href.indexOf(root+'fr/')===0, langRoot=fr?root+'fr/':root;
-  var key='sdp-offline-v2-'+(fr?'fr':'en'), DAY=864e5;
+  var key='sdp-offline-v3-'+(fr?'fr':'en'), DAY=864e5;
   var toast=null, hideT=0;
   function say(t,ms){
     if(!toast){toast=document.createElement('div');toast.setAttribute('role','status');
