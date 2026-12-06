@@ -244,3 +244,16 @@ html[lang^=fr] .top a.lang.sliding::before{left:50%}
 /* ---- 6 Dec: no "Version 2" in the header (it is on the home page and the cover); Install app without border ---- */
 .top .brand-mark::after{content:none}
 .top .hd-inst{border:0}
+
+/* ---- 6 Dec: full-screen slideshow (Slides page) ---- */
+.dk-play{margin-left:auto}
+.dk-show{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;outline:none;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom}
+.dk-show[hidden]{display:none}
+.dk-show canvas{display:block;background:#fff}
+.dk-show-n{position:absolute;right:14px;bottom:10px;font:600 13px var(--sans);color:rgba(255,255,255,.55)}
+.dk-show-x{position:absolute;top:8px;right:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font:400 26px/1 var(--sans);width:40px;height:40px;border-radius:50%;cursor:pointer}
+.dk-show-x:hover{background:rgba(255,255,255,.25)}
+.dk-show-msg{position:absolute;color:#fff;font:15px var(--sans);text-align:center;padding:20px}
+.dk-show-msg:empty{display:none}
+html.dk-showing,html.dk-showing body{overflow:hidden}
+@media (max-width:560px){.dk-play{margin-left:0}}
