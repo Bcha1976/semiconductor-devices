@@ -158,3 +158,25 @@ a.refpop{cursor:pointer}
 .install-box{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 26px;padding:14px 16px 18px;background:var(--bgorange);border-radius:10px;font-family:var(--sans)}
 .install-box[hidden]{display:none}
 .install-box p{margin:0;flex:1 1 240px;font-size:14.5px}
+
+/* ---- 6 Dec: menu keys all the same width, set by the longest label (desktop); Install app in the header; one-language switch ---- */
+@media (min-width:1081px){
+  .nav3d{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;max-width:100%;margin:0 auto}
+  .k3d{padding:3px 16px}
+}
+@media (max-width:1250px) and (min-width:1081px){.k3d{padding:3px 9px}}
+/* Install app: a small button in the blue header, just left of the language switch */
+.top .hd-inst{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 11px;border:1px solid rgba(255,255,255,.45);border-radius:7px;
+  background:rgba(255,255,255,.1);color:#fff;font:600 13px/1 var(--sans);cursor:pointer;transition:background .15s,border-color .15s}
+.top .hd-inst:hover,.top .hd-inst:focus-visible{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.8)}
+.top .hd-inst svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top .hd-inst[hidden]{display:none}
+.top .hd-inst:not([hidden])+a.lang{margin-left:10px}
+@media (max-width:760px){.top .hd-inst{padding:0 8px}.top .hd-inst span{display:none}}
+@media print{.top .hd-inst{display:none}}
+/* language switch: only the current language, with a small hint of the other one */
+.top a.lang{gap:0}
+.top a.lang>.lang-on{order:0}
+.top a.lang>.lang-off{order:1;background:none;padding-left:2px;font-size:10.5px;opacity:.75}
+.top a.lang>.lang-off::before{content:"→ "}
+.top a.lang:hover>.lang-off{background:none;opacity:1}

@@ -186,3 +186,23 @@
     });
   });
 })();
+
+// Install app: a button in the blue header (left of the language switch), on every page,
+// shown only when the browser offers to install the site (or on iPhone/iPad, where it explains how).
+(function(){
+  var top=document.querySelector('.hd .top'); if(!top) return;
+  if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true) return;
+  var fr=(document.documentElement.lang||'').slice(0,2)==='fr';
+  var b=document.createElement('button'); b.type='button'; b.className='hd-inst'; b.hidden=true;
+  b.title=fr?'Installer le cours comme une application (il fonctionne alors hors connexion)':'Install the course as an app (it then works offline)';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9.2 11.5 12 14.3l2.8-2.8M11 18.5h2"/></svg><span>'+(fr?'Installer l’app':'Install app')+'</span>';
+  top.insertBefore(b, top.querySelector('a.lang'));
+  var d=null, ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;b.hidden=false;});
+  window.addEventListener('appinstalled',function(){d=null;b.hidden=true;});
+  if(ios) b.hidden=false;
+  b.addEventListener('click',function(){
+    if(d){d.prompt();d.userChoice.then(function(c){if(c.outcome==='accepted')b.hidden=true;d=null;});}
+    else if(ios) alert(fr?'Sur iPhone ou iPad : touchez Partager, puis « Sur l’écran d’accueil ».':'On iPhone or iPad: tap Share, then Add to Home Screen.');
+  });
+})();
