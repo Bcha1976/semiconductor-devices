@@ -186,3 +186,35 @@
     });
   });
 })();
+
+// Install app: a button in the blue header (left of the language switch), on every page,
+// shown only when the browser offers to install the site (or on iPhone/iPad, where it explains how).
+(function(){
+  var top=document.querySelector('.hd .top'); if(!top) return;
+  if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true) return;
+  var fr=(document.documentElement.lang||'').slice(0,2)==='fr';
+  var b=document.createElement('button'); b.type='button'; b.className='hd-inst'; b.hidden=true;
+  b.title=fr?'Installer le cours comme une application (il fonctionne alors hors connexion)':'Install the course as an app (it then works offline)';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9.2 11.5 12 14.3l2.8-2.8M11 18.5h2"/></svg><span>'+(fr?'Installer l’app':'Install app')+'</span>';
+  top.insertBefore(b, top.querySelector('a.lang'));
+  var d=null, ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;b.hidden=false;});
+  window.addEventListener('appinstalled',function(){d=null;b.hidden=true;});
+  b.hidden=false;   // always shown in the browser (not inside the installed app)
+  b.addEventListener('click',function(){
+    if(d){d.prompt();d.userChoice.then(function(c){if(c.outcome==='accepted')b.hidden=true;d=null;});return;}
+    alert(ios?(fr?'Sur iPhone ou iPad : touchez Partager, puis « Sur l’écran d’accueil ».':'On iPhone or iPad: tap Share, then Add to Home Screen.')
+      :(fr?'Pour installer le cours : ouvrez le menu du navigateur (⋮) et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».\n\nSi l’application est déjà installée, ouvrez-la depuis vos applications.'
+          :'To install the course: open the browser menu (⋮) and choose “Install app” or “Add to Home screen”.\n\nIf the app is already installed, open it from your apps.'));
+  });
+})();
+
+// Language switch: the knob slides to the other language, then the page opens in that language
+(function(){
+  var a=document.querySelector('.top a.lang'); if(!a) return;
+  a.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.button) return;
+    e.preventDefault(); a.classList.add('sliding');
+    setTimeout(function(){location.href=a.href;},230);   // read the href after the other handlers have added the place in the page
+  });
+})();

@@ -200,10 +200,12 @@
   var d=null, ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;b.hidden=false;});
   window.addEventListener('appinstalled',function(){d=null;b.hidden=true;});
-  if(ios) b.hidden=false;
+  b.hidden=false;   // always shown in the browser (not inside the installed app)
   b.addEventListener('click',function(){
-    if(d){d.prompt();d.userChoice.then(function(c){if(c.outcome==='accepted')b.hidden=true;d=null;});}
-    else if(ios) alert(fr?'Sur iPhone ou iPad : touchez Partager, puis « Sur l’écran d’accueil ».':'On iPhone or iPad: tap Share, then Add to Home Screen.');
+    if(d){d.prompt();d.userChoice.then(function(c){if(c.outcome==='accepted')b.hidden=true;d=null;});return;}
+    alert(ios?(fr?'Sur iPhone ou iPad : touchez Partager, puis « Sur l’écran d’accueil ».':'On iPhone or iPad: tap Share, then Add to Home Screen.')
+      :(fr?'Pour installer le cours : ouvrez le menu du navigateur (⋮) et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».\n\nSi l’application est déjà installée, ouvrez-la depuis vos applications.'
+          :'To install the course: open the browser menu (⋮) and choose “Install app” or “Add to Home screen”.\n\nIf the app is already installed, open it from your apps.'));
   });
 })();
 
