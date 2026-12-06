@@ -240,3 +240,7 @@ html[lang^=fr] .top a.lang.sliding::before{left:50%}
 .chap-end-k[style*="--gw"],.dk-pn[style*="--gw"]{grid-template-columns:repeat(2,min(var(--gw),calc(50% - 8px)));justify-content:space-between}
 @media (max-width:560px){.chap-end-k[style*="--gw"],.dk-pn[style*="--gw"]{grid-template-columns:min(var(--gw),100%)}}
 .dl-deck .row[style*="--gw"]>.k3d{flex:0 0 min(var(--gw),100%)}
+
+/* ---- 6 Dec: no "Version 2" in the header (it is on the home page and the cover); Install app without border ---- */
+.top .brand-mark::after{content:none}
+.top .hd-inst{border:0}
