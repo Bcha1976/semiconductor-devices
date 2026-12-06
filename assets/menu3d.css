@@ -158,3 +158,40 @@ a.refpop{cursor:pointer}
 .install-box{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 26px;padding:14px 16px 18px;background:var(--bgorange);border-radius:10px;font-family:var(--sans)}
 .install-box[hidden]{display:none}
 .install-box p{margin:0;flex:1 1 240px;font-size:14.5px}
+
+/* Navigation-key refinement test: compact dimensions, no raised shadows. */
+.k3d{
+  height:42px;
+  padding:2px 5px;
+  border-radius:12px;
+  box-shadow:none;
+  transform:none;
+  margin-top:0;
+}
+.k3d:active,.k3d.press,
+.k3d.on,.k3d[aria-current=page]{
+  transform:none;
+  box-shadow:none;
+}
+@media (max-width:1080px) and (min-width:761px){
+  .k3d{height:36px}
+}
+@media (max-width:760px){
+  .mnav{
+    height:34px;
+    padding:0 11px;
+    border-radius:10px;
+    box-shadow:none;
+    transform:none;
+    margin-top:0;
+  }
+  .mnav:active,.mnav[aria-expanded=true]{
+    transform:none;
+    box-shadow:none;
+  }
+  .k3d{
+    height:38px;
+    padding:0 8px;
+    border-radius:10px;
+  }
+}
