@@ -231,8 +231,13 @@ a.refpop{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.k3d,.mnav{transition:none}}
 
 /* Parchment finish for the eight header navigation links only. */
+.hd-nav .nav3d{justify-content:center}
 .hd-nav .nav3d > a.k3d{
-  border:1.5px solid #38577d;
+  flex:0 1 auto;
+  width:auto;
+  padding-right:12px;
+  padding-left:12px;
+  border:1px solid transparent;
   border-radius:13px;
   background-color:#eee3c5;
   background-image:
@@ -256,17 +261,22 @@ a.refpop{cursor:pointer}
     radial-gradient(ellipse at 18% 24%,rgba(255,255,255,.52),transparent 57%),
     radial-gradient(ellipse at 78% 68%,rgba(190,166,119,.18),transparent 62%),
     linear-gradient(180deg,#f8f0df 0%,#eee2c3 100%);
-  border-color:#263f61;
+  border-color:#a9a58e;
   color:#344c6a;
   box-shadow:0 3px 5px rgba(35,48,65,.24),inset 0 1px 3px rgba(255,255,255,.86);
 }
+.hd-nav .nav3d > a.k3d:focus-visible{
+  border-color:#87969a;
+}
 .hd-nav .nav3d > a.k3d:active,
 .hd-nav .nav3d > a.k3d.press{
+  border-color:#87969a;
   transform:translateY(1px);
   box-shadow:inset 0 2px 4px rgba(55,45,25,.2);
 }
 .hd-nav .nav3d > a.k3d.on,
 .hd-nav .nav3d > a.k3d[aria-current="page"]{
+  border-color:#9a967f;
   background-image:
     radial-gradient(ellipse at 20% 24%,rgba(255,255,255,.4),transparent 60%),
     linear-gradient(180deg,#d8c9a5 0%,#eee3c5 100%);
@@ -277,4 +287,3 @@ a.refpop{cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   .hd-nav .nav3d > a.k3d{transition:none}
 }
-
