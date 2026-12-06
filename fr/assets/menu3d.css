@@ -210,3 +210,25 @@ html[lang^=fr] .top a.lang.sliding::before{left:50%}
 /* ---- 6 Dec: "Version 2" under the course logo (no longer in the line above the title) ---- */
 .top .brand-mark{display:flex;flex-direction:column;align-items:center;gap:1px}
 .top .brand-mark::after{content:"Version 2";font:700 8.5px/1 var(--sans);letter-spacing:.02em;color:#f3b479;white-space:nowrap}
+
+/* ---- 6 Dec: every button flat: no shadow, thin 1px border, narrower; buttons shown together share one size ---- */
+.k3d,.mnav,.rp-go,.backto{box-shadow:none!important;transform:none!important;margin-top:0}
+.k3d,.mnav,.rp-go,.backto{border-width:1px}
+.k3d:not(.on):active,.k3d.press:not(.on){background:linear-gradient(180deg,var(--k3d-on1),var(--k3d-on2))}
+.nav3d .k3d:active,.nav3d .k3d.press{background:none}
+.k3d.on:not(.nav3d .k3d),.mnav[aria-expanded=true]{box-shadow:none}
+.btn.alt{box-shadow:inset 0 0 0 1px rgba(243,180,121,.85)}
+.ev-ch .btn.alt,.ev-end .btn.alt{box-shadow:inset 0 0 0 1px var(--navy)}
+.chip[data-testez],.chip[data-testez]:hover,.chip[data-testez]:focus-visible{box-shadow:none;animation:none}
+/* groups: same width for every button of a group, narrower than before */
+.hero-links{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:6px}
+.hero-links .btn{margin:0;justify-content:center;padding:9px 14px}
+.hero-links .btn[hidden]{display:none}
+@media (max-width:760px){.hero-links{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+.chap-end-k,.dk-pn{grid-template-columns:repeat(2,minmax(0,300px));justify-content:space-between}
+@media (max-width:560px){.chap-end-k,.dk-pn{grid-template-columns:1fr}}
+.dl-grid{grid-template-columns:repeat(auto-fill,minmax(220px,250px))}
+.dk-list{grid-template-columns:repeat(auto-fill,minmax(230px,260px))}
+.k3d.wide{min-height:40px;padding:6px 14px}
+.dl-grid>li{display:flex}.dl-grid .k3d{height:auto;align-self:stretch}
+.hero-links .btn{text-align:center;line-height:1.2}
