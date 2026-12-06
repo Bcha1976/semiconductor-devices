@@ -232,3 +232,11 @@ html[lang^=fr] .top a.lang.sliding::before{left:50%}
 .k3d.wide{min-height:40px;padding:6px 14px}
 .dl-grid>li{display:flex}.dl-grid .k3d{height:auto;align-self:stretch}
 .hero-links .btn{text-align:center;line-height:1.2}
+
+/* ---- 6 Dec: no "Chapter N done. What next?" title; buttons of a group as wide as the widest label of that group (width set by menu3d.js) ---- */
+.chap-end h2{display:none}
+.chap-end{padding-top:18px}
+.dl-grid[style*="--gw"],.dk-list[style*="--gw"]{grid-template-columns:repeat(auto-fill,min(var(--gw),100%));justify-content:start}
+.chap-end-k[style*="--gw"],.dk-pn[style*="--gw"]{grid-template-columns:repeat(2,min(var(--gw),calc(50% - 8px)));justify-content:space-between}
+@media (max-width:560px){.chap-end-k[style*="--gw"],.dk-pn[style*="--gw"]{grid-template-columns:min(var(--gw),100%)}}
+.dl-deck .row[style*="--gw"]>.k3d{flex:0 0 min(var(--gw),100%)}

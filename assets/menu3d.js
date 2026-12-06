@@ -218,3 +218,22 @@
     setTimeout(function(){location.href=a.href;},230);   // read the href after the other handlers have added the place in the page
   });
 })();
+
+// Buttons shown together: all as wide as the widest label of the group (no wider)
+(function(){
+  var SEL='.dl-grid,.dk-list,.chap-end-k,.dk-pn,.dl-deck .row';
+  function fit(){
+    [].forEach.call(document.querySelectorAll(SEL),function(g){
+      var ks=[].filter.call(g.querySelectorAll('.k3d'),function(k){return k.offsetParent!==null||g.classList.contains('dk-pn');});
+      if(!ks.length) return;
+      var m=0;
+      ks.forEach(function(k){var w=k.style.width,f=k.style.flex;k.style.width='max-content';k.style.flex='none';
+        m=Math.max(m,k.getBoundingClientRect().width);k.style.width=w;k.style.flex=f;});
+      if(m>0) g.style.setProperty('--gw',Math.ceil(m)+1+'px');
+    });
+  }
+  var t; function later(){clearTimeout(t);t=setTimeout(fit,120);}
+  fit(); window.addEventListener('load',fit); window.addEventListener('resize',later);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  window.k3dFit=fit;
+})();
