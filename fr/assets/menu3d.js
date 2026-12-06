@@ -237,3 +237,25 @@
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   window.k3dFit=fit;
 })();
+
+// "Continue where I left off": course pages remember the page and the place being read (per language);
+// the home page then shows a button that reopens it there.
+(function(){
+  var dir=location.pathname.replace(/[^\/]*$/,''), KEY='k3d-last:'+dir;
+  var page=/(^|\/)(ch\d+|annex[A-Z]|ann[A-Z])\.html$/i.test(location.pathname);
+  var fr=(document.documentElement.lang||'').slice(0,2)==='fr';
+  if(page){
+    var k=document.querySelector('.chap-head .chap-k'), lab=k?k.textContent.trim().toLowerCase():'';
+    lab=lab.replace(/^./,function(c){return c.toUpperCase();});
+    var t=0; function save(){try{localStorage.setItem(KEY,JSON.stringify({u:location.href.split('#')[0],y:Math.round(window.scrollY),k:lab}));}catch(x){}}
+    window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(save,400);},{passive:true});
+    window.addEventListener('pagehide',save); setTimeout(save,1500);
+    return;
+  }
+  var b=document.getElementById('k3d-continue'); if(!b) return;
+  var r=null; try{r=JSON.parse(localStorage.getItem(KEY)||'null');}catch(x){}
+  if(!r||!r.u) return;
+  b.href=r.u; if(r.k) b.querySelector('span').textContent=(fr?'Reprendre : ':'Continue: ')+r.k;
+  b.hidden=false;
+  b.addEventListener('click',function(){try{sessionStorage.setItem('k3d-restore',JSON.stringify({u:r.u,y:r.y,t:Date.now()}));}catch(x){}});
+})();

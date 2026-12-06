@@ -257,3 +257,18 @@ html[lang^=fr] .top a.lang.sliding::before{left:50%}
 .dk-show-msg:empty{display:none}
 html.dk-showing,html.dk-showing body{overflow:hidden}
 @media (max-width:560px){.dk-play{margin-left:0}}
+
+/* ---- 6 Dec: two button styles only: flat for navigation (menu), 3D-free "keys" for actions.
+   .btn (home page, quiz, assessment) now looks like the action keys: orange-tinted for the main action, light for the others ---- */
+.btn{background:linear-gradient(180deg,var(--k3d-on1),var(--k3d-on2));color:var(--k3d-ink);border:1px solid var(--k3d-edge);border-radius:12px;box-shadow:none;font-weight:700}
+.btn.alt{background:linear-gradient(180deg,#fff,var(--k3d-face));color:var(--k3d-ink);box-shadow:none}
+.ev-ch .btn.alt,.ev-end .btn.alt{box-shadow:none}
+.btn:hover,.btn.alt:hover{filter:brightness(1.04);color:var(--k3d-ink)}
+.btn:active{filter:brightness(.97)}
+.btn .ico{stroke:currentColor}
+/* current page in the menu: orange label and icon, plus a short orange underline */
+.nav3d .k3d{position:relative}
+.nav3d .k3d.on::after,.nav3d .k3d[aria-current=page]::after{content:"";position:absolute;left:30%;right:30%;bottom:1px;height:3px;border-radius:2px;background:var(--k3d-accent)}
+@media (max-width:760px){.nav3d .k3d.on::after,.nav3d .k3d[aria-current=page]::after{left:8px;right:auto;width:4px;top:10px;bottom:10px;height:auto}}
+/* phones: no cover image in the home hero, so the chapters come sooner */
+@media (max-width:760px){.hero .cover{display:none}}
