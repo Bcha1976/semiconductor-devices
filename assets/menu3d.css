@@ -206,3 +206,7 @@ html[lang^=fr] .top a.lang.sliding::before{left:50%}
 .top a.lang.sliding>.lang-on{color:#b9cfd4}
 .top a.lang.sliding>.lang-off{color:#fff}
 @media (prefers-reduced-motion:reduce){.top a.lang::before{transition:none}}
+
+/* ---- 6 Dec: "Version 2" under the course logo (no longer in the line above the title) ---- */
+.top .brand-mark{display:flex;flex-direction:column;align-items:center;gap:1px}
+.top .brand-mark::after{content:"Version 2";font:700 8.5px/1 var(--sans);letter-spacing:.02em;color:#f3b479;white-space:nowrap}
