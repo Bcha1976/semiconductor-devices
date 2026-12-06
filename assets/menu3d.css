@@ -187,3 +187,22 @@ a.refpop{cursor:pointer}
 .nav3d .k3d:hover{background:rgba(0,0,0,.05);filter:none}
 .nav3d .k3d:active,.nav3d .k3d.press{transform:none;box-shadow:none;color:var(--k3d-accent)}
 .nav3d .k3d.on,.nav3d .k3d[aria-current=page]{transform:none;box-shadow:none;background:none;color:var(--k3d-accent)}
+
+/* ---- 6 Dec: no page name in the top bar (the orange menu key shows it); language switch = sliding FR | EN toggle ---- */
+.hd .crumb{display:none}
+.top a.lang{position:relative;gap:0;padding:2px;border-radius:9px;background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.35)}
+.top a.lang::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:7px;background:var(--k3d-accent);
+  box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .22s ease}
+html[lang^=en] .top a.lang::before{left:50%}
+html[lang^=en] .top a.lang.sliding::before{left:2px}
+html[lang^=fr] .top a.lang.sliding::before{left:50%}
+.top a.lang>span{position:relative;z-index:1;width:34px;padding:6px 0;text-align:center;font-size:12.5px;opacity:1;background:none!important;border-radius:7px;transition:color .22s}
+.top a.lang>span[lang=fr]{order:0}
+.top a.lang>span[lang=en]{order:1}
+.top a.lang>.lang-off::before{content:none}
+.top a.lang>.lang-on{color:#fff}
+.top a.lang>.lang-off{color:#b9cfd4}
+.top a.lang:hover>.lang-off{color:#fff}
+.top a.lang.sliding>.lang-on{color:#b9cfd4}
+.top a.lang.sliding>.lang-off{color:#fff}
+@media (prefers-reduced-motion:reduce){.top a.lang::before{transition:none}}

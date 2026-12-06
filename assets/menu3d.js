@@ -206,3 +206,13 @@
     else if(ios) alert(fr?'Sur iPhone ou iPad : touchez Partager, puis « Sur l’écran d’accueil ».':'On iPhone or iPad: tap Share, then Add to Home Screen.');
   });
 })();
+
+// Language switch: the knob slides to the other language, then the page opens in that language
+(function(){
+  var a=document.querySelector('.top a.lang'); if(!a) return;
+  a.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.button) return;
+    e.preventDefault(); a.classList.add('sliding');
+    setTimeout(function(){location.href=a.href;},230);   // read the href after the other handlers have added the place in the page
+  });
+})();
