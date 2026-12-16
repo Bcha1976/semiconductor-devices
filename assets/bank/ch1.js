@@ -120,7 +120,7 @@
 
   F({ id:'1-16', t:'A', l:[S_SW],
     q:'When a switch opens, an oscilloscope often shows ringing around 100 MHz. Where does it come from?',
-    o:[['From the circuit: its magnetic inductance with the capacitance of the gap. In copper the carriers’ own transient is over within about 100 fs.',1,'The magnetic inductance of a real loop dwarfs the kinetic inductance of the carriers.'],
+    o:[['From the circuit: its self-inductance with the capacitance of the contacts. In copper the carriers’ own transient is over within about 100 fs.',1,'The self-inductance of a real loop, left out of the model of § 1.9, sets this ringing; the carriers’ own oscillation is far too fast to be seen.'],
        ['From the plasma oscillation of the copper electrons.',0,'That oscillation is at about $10^{16}$ rad/s and dies within about 100 fs: it cannot be seen at 100 MHz.'],
        ['From the collisions of the electrons.',0,'Collisions damp; they do not ring.'],
        ['From the battery’s chemistry.',0,'The battery is disconnected.']] }),

@@ -117,7 +117,7 @@
 
   F({ id:'1-16', t:'A', l:[S_SW],
     q:'À l’ouverture d’un interrupteur, un oscilloscope montre souvent une oscillation vers 100 MHz. D’où vient-elle ?',
-    o:[['Du circuit : son inductance magnétique avec la capacité de l’ouverture. Dans le cuivre, le régime transitoire propre des porteurs est fini en environ 100 fs.',1,'L’inductance magnétique d’une vraie boucle écrase l’inductance cinétique des porteurs.'],
+    o:[['Du circuit : son auto-inductance avec la capacité des contacts. Dans le cuivre, le régime transitoire propre des porteurs est fini en environ 100 fs.',1,'L’auto-inductance d’une vraie boucle, laissée hors du modèle du § 1.9, fixe cette oscillation ; l’oscillation propre des porteurs est bien trop rapide pour être vue.'],
        ['De l’oscillation plasma des électrons du cuivre.',0,'Cette oscillation est vers $10^{16}$ rad/s et s’éteint en environ 100 fs : on ne peut pas la voir à 100 MHz.'],
        ['Des collisions des électrons.',0,'Les collisions amortissent ; elles ne font pas osciller.'],
        ['De la chimie de la pile.',0,'La pile est déconnectée.']] }),
